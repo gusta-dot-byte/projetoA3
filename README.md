@@ -2,6 +2,8 @@
 
 Sistema desktop desenvolvido em Java para centralizar o cadastro e o acompanhamento de usuarios, projetos e equipes. O projeto utiliza interface grafica com Java Swing, banco de dados SQLite e uma organizacao em camadas seguindo a ideia de MVC com DAO.
 
+Esta versao tambem reforca o uso de orientacao a objetos com classes de dominio, heranca, composicao, encapsulamento e regras de negocio dentro dos modelos.
+
 ## Objetivo
 
 O objetivo do Projeto A3 e oferecer uma aplicacao simples e local para organizar informacoes que normalmente ficam espalhadas em pequenos times, contextos academicos ou ambientes internos.
@@ -15,29 +17,26 @@ Para executar o projeto, e necessario ter:
 - Java JDK instalado.
 - IntelliJ IDEA ou outra IDE Java.
 - SQLite JDBC Driver `sqlite-jdbc-3.45.1.0.jar`.
-- FlatLaf `flatlaf-3.7.1.jar`.
 - SLF4J API `slf4j-api-1.7.36.jar`.
+- SLF4J Simple `slf4j-simple-1.7.36.jar`.
 
-O arquivo `slf4j-api-1.7.36.jar` ja esta na pasta `lib/`. Os arquivos `sqlite-jdbc` e `flatlaf` devem estar configurados como bibliotecas do projeto na IDE ou adicionados ao classpath na execucao manual.
+Os arquivos `.jar` ja estao na pasta `lib/` e configurados no modulo do IntelliJ.
 
 ## Estrutura Do Projeto
 
 ```text
-src/
-  Main.java
-  br/com/gestao/
-    app/          Inicializacao da aplicacao
-    controller/   Controle das acoes da interface
-    dao/          Acesso e persistencia dos dados
-    database/     Conexao e criacao das tabelas SQLite
-    model/        Classes de dominio
-    view/         Interface grafica Swing
-
-lib/
-  slf4j-api-1.7.36.jar
+Main.java
+br/com/gestao/
+  app/          Inicializacao da aplicacao
+  controller/   Controle das acoes da interface
+  dao/          Acesso e persistencia dos dados
+  database/     Conexao e criacao das tabelas SQLite
+  model/        Classes de dominio e regras de negocio
+  view/         Interface grafica Swing
 
 docs/
-  Materiais de apresentacao do projeto
+  ORIENTACAO_OO.md
+  DIAGRAMA_CLASSES.md
 ```
 
 ## Instrucoes De Execucao
@@ -46,15 +45,12 @@ docs/
 
 1. Abra o projeto no IntelliJ IDEA.
 2. Configure o JDK do projeto.
-3. Adicione as bibliotecas externas:
-   - `sqlite-jdbc-3.45.1.0.jar`
-   - `flatlaf-3.7.1.jar`
-   - `lib/slf4j-api-1.7.36.jar`
-4. Marque a pasta `src` como `Sources Root`, caso a IDE nao faca isso automaticamente.
+3. Verifique se a pasta `lib/` esta carregada como biblioteca do modulo.
+4. Marque a raiz do projeto como `Sources Root`, caso a IDE nao faca isso automaticamente.
 5. Execute a classe:
 
 ```text
-src/Main.java
+Main.java
 ```
 
 ou diretamente:
@@ -70,20 +66,34 @@ Ao iniciar, o sistema cria ou atualiza automaticamente as tabelas no banco `proj
 No Windows PowerShell, estando na raiz do projeto, compile os arquivos:
 
 ```powershell
-$classpath = ".;lib\slf4j-api-1.7.36.jar;$env:USERPROFILE\Downloads\sqlite-jdbc-3.45.1.0.jar;$env:USERPROFILE\Downloads\flatlaf-3.7.1.jar"
-javac -cp $classpath -d out (Get-ChildItem -Recurse src\*.java).FullName
+$classpath = ".;lib\sqlite-jdbc-3.45.1.0.jar;lib\slf4j-api-1.7.36.jar;lib\slf4j-simple-1.7.36.jar"
+javac -cp $classpath -d out (Get-ChildItem -Recurse -Filter *.java).FullName
 ```
 
 Depois execute:
 
 ```powershell
-$classpath = ".;out;lib\slf4j-api-1.7.36.jar;$env:USERPROFILE\Downloads\sqlite-jdbc-3.45.1.0.jar;$env:USERPROFILE\Downloads\flatlaf-3.7.1.jar"
+$classpath = ".;out;lib\sqlite-jdbc-3.45.1.0.jar;lib\slf4j-api-1.7.36.jar;lib\slf4j-simple-1.7.36.jar"
 java -cp $classpath Main
 ```
 
 Se os arquivos `.jar` estiverem em outro local, ajuste os caminhos no classpath.
 
 ## Funcionalidades
+
+## Orientacao A Objetos
+
+O projeto possui classes especificas para representar regras e dados do dominio:
+
+- `Pessoa`: classe abstrata com atributos comuns.
+- `Usuario`: herda de `Pessoa` e possui um `Perfil`.
+- `Cpf`: objeto de valor que valida e formata CPF.
+- `Perfil`: define permissoes como poder gerenciar projeto.
+- `StatusProjeto`: centraliza os status validos.
+- `Projeto`: possui gerente, datas, status e validacoes.
+- `Equipe`: possui membros e projetos e controla seus vinculos.
+
+Mais detalhes estao em `docs/ORIENTACAO_OO.md` e o diagrama esta em `docs/DIAGRAMA_CLASSES.md`.
 
 ### Cadastro De Usuarios
 
@@ -134,9 +144,9 @@ Se os arquivos `.jar` estiverem em outro local, ajuste os caminhos no classpath.
 
 - Java
 - Java Swing
-- FlatLaf
 - SQLite
 - JDBC
+- Orientacao a Objetos
 - Padrao MVC
 - DAO
 

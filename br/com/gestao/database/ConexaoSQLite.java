@@ -21,7 +21,7 @@ public class ConexaoSQLite {
             }
             return conn;
         } catch (Exception e) {
-            System.out.println("Erro na conexao com o banco.");
+            System.out.println("Erro na conexao com o banco: " + e.getMessage());
             return null;
         }
     }
@@ -37,7 +37,7 @@ public class ConexaoSQLite {
             migrarProjetos(conn);
             return true;
         } catch (SQLException e) {
-            System.out.println("Erro ao criar a tabela.");
+            System.out.println("Erro ao criar a tabela: " + e.getMessage());
             return false;
         }
     }

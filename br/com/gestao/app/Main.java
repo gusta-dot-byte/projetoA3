@@ -6,14 +6,14 @@ import br.com.gestao.dao.ProjetoDAO;
 import br.com.gestao.dao.UsuarioDAO;
 import br.com.gestao.database.ConexaoSQLite;
 import br.com.gestao.view.MainFrame;
-import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
 public class Main {
     public static void main(String[] args) {
         try {
-            FlatLightLaf.setup();
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception e) {
             System.out.println("Erro ao iniciar a tela.");
         }
